@@ -8,16 +8,19 @@ struct NODE {             // 연결 리스트의 노드 구조체
     int data;             // 데이터를 저장할 멤버
 };
 
-int main()
+int main(void)
 {
     struct NODE *head = malloc(sizeof(struct NODE));    // 머리 노드 생성
+    if (!head) { perror("malloc"); exit(EXIT_FAILURE); }
                                                         // 머리 노드는 데이터를 저장하지 않음
 
     struct NODE *node1 = malloc(sizeof(struct NODE));   // 첫 번째 노드 생성
+    if (!node1) { perror("malloc"); exit(EXIT_FAILURE); }
     head->next = node1;                                 // 머리 노드 다음은 첫 번째 노드
     node1->data = 10;                                   // 첫 번째 노드에 10 저장
 
     struct NODE *node2 = malloc(sizeof(struct NODE));   // 두 번째 노드 생성
+    if (!node2) { perror("malloc"); exit(EXIT_FAILURE); }
     node1->next = node2;                                // 첫 번째 노드 다음은 두 번째 노드
     node2->data = 20;                                   // 두 번째 노드에 20 저장
 

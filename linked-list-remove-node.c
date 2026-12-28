@@ -9,6 +9,7 @@ struct NODE {    // 연결 리스트의 노드 구조체
 void addFirst(struct NODE *target, int data)    // Head라는 기준 노드 뒤에 노드를 추가하는 함수
 {
 	struct NODE *newNode = (struct NODE*) malloc(sizeof(struct NODE));    // 새 노드 생성
+	if (!newNode) { perror("malloc"); exit(EXIT_FAILURE); }
 	newNode->next = target->next;    // 새 노드의 다음 노드에 기준 노드의 다음 노드를 지정
 	newNode->data = data;            // 데이터 저장
 
@@ -18,6 +19,7 @@ void addFirst(struct NODE *target, int data)    // Head라는 기준 노드 뒤�
 void addLast(struct NODE *target, int data) //  제일 오른쪽 노트 뒤에 노드를 추가하는 함수 
 {
 	struct NODE *newNode = (struct NODE*) malloc(sizeof(struct NODE));
+	if (!newNode) { perror("malloc"); exit(EXIT_FAILURE); }
 	newNode->next = NULL; // 새로운 노드가  가리키는 노드가 더이상 없을것이므로 NULL을 명시함. 
 	newNode->data = data; // 새로운 노드에 새로운 데이터를 저장
 
@@ -40,6 +42,7 @@ void removeNode(struct NODE *target, int data) //  동일한 데이타 값이 �
 		temp = temp->next;
 		if (temp->data == data){ // 동일한 데이타 값을 가지는 노드인지 체크하기 
 			prev->next = temp->next;  // 동일한 데이타 값을 가지는 노드의 연결(link)을 끊어버리자. 
+			free(temp);
 			break; // 동일한 데이타 값을 가지는 노드를 찾았다면 while문은 빠져나가자.!!!
 		}
 	}
@@ -48,6 +51,7 @@ void removeNode(struct NODE *target, int data) //  동일한 데이타 값이 �
 int main(void)
 {
 	struct NODE *head = (struct NODE*) malloc(sizeof(struct NODE));    // 머리 노드 생성
+	if (!head) { perror("malloc"); exit(EXIT_FAILURE); }
 	head->next = NULL; 	// 주의: 머리 노드는 데이터를 저장하지 않음.이유는 Pointer(*) 프로그래밍이기 때문임. 
 
 	int node_num = 10;

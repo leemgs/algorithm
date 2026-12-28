@@ -7,22 +7,37 @@ struct user{
 	char name[10];
 	int score;
 };
-struct user data[10];
+struct user data[HASH_KEY];
+int occupied[HASH_KEY];
 
-void find(char name[10], int key_value) // 해당 정보를 찾아서 출력한다. 
+void find(const char *name, int key_value) // 해당 정보를 찾아서 출력한다. 
 {
-	printf("[RESULT] %s: %d\n", data[key_value].name, data[key_value].score);
+	if (key_value >= 0 && key_value < HASH_KEY && occupied[key_value] &&
+	    strcmp(data[key_value].name, name) == 0)
+		printf("[RESULT] %s: %d\n", data[key_value].name, data[key_value].score);
+	else
+		puts("Not found.");
 }
 int hash_table(int score) // 해시테이블 함수를 만든다. 
 {
-	return score % HASH_KEY; 
+	int index = score % HASH_KEY;
+	return index < 0 ? index + HASH_KEY : index; 
 }
 
-void insert(char name[10], int score) // 데이타를 입력한다. 
+void insert(const char *name, int score) // 데이타를 입력한다. 
 {
 	int index; 
 	index = hash_table(score);
+	if (strlen(name) >= sizeof(data[index].name)) {
+		fputs("Name too long.\n", stderr);
+		return;
+	}
+	if (occupied[index]) {
+		fputs("Collision: bucket already occupied.\n", stderr);
+		return;
+	}
 	strcpy(data[index].name, name);
+	occupied[index] = 1;
 	data[index].score = score;
 }
 int main(void)

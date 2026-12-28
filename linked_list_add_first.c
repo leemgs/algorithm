@@ -11,15 +11,17 @@ struct NODE {    // 연결 리스트의 노드 구조체
 void addFirst(struct NODE *target, int data)    // 기준 노드 뒤에 노드를 추가하는 함수
 {
     struct NODE *newNode = malloc(sizeof(struct NODE));    // 새 노드 생성
+    if (!newNode) { perror("malloc"); exit(EXIT_FAILURE); }
     newNode->next = target->next;    // 새 노드의 다음 노드에 기준 노드의 다음 노드를 지정
     newNode->data = data;            // 데이터 저장
 
     target->next = newNode;    // 기준 노드의 다음 노드에 새 노드를 지정
 }
 
-int main()
+int main(void)
 {
     struct NODE *head = malloc(sizeof(struct NODE));    // 머리 노드 생성
+    if (!head) { perror("malloc"); exit(EXIT_FAILURE); }
                                                         // 머리 노드는 데이터를 저장하지 않음
     head->next = NULL;
 
