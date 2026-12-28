@@ -29,5 +29,5 @@ bash tests/smoke.sh
 ```
 
 The test builds every example and checks representative inputs, including zero,
-negative keys, missing keys, invalid input, and list deletion. These examples
+negative keys, missing keys, invalid input (including out-of-range integers and malformed search keys), and list deletion. These examples
 illustrate basic data structures, not production hash tables with full collision resolution.

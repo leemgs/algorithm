@@ -13,6 +13,12 @@ if printf 'x\n' | "$dir/hash-table"; then
   echo 'Invalid input unexpectedly accepted' >&2
   exit 1
 fi
+for invalid in 9999999999999999999999999999999999 0abc + -; do
+  if printf '%s\n' 1 2 3 4 5 "$invalid" | "$dir/hash-table" >/dev/null; then
+    echo "Invalid search key unexpectedly accepted: $invalid" >&2
+    exit 1
+  fi
+done
 "$dir/hash_table1" | grep -q '37'
 "$dir/hash-function-seq-search" >/dev/null
 [[ $("$dir/linked_list_two_nodes") == $'10\n20' ]]
